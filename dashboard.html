@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduWave - Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="floating-shapes">
+            <div class="shape" style="width: 80px; height: 80px; left: 10%; animation-delay: 0s;"></div>
+            <div class="shape" style="width: 120px; height: 120px; left: 80%; animation-delay: 2s;"></div>
+            <div class="shape" style="width: 60px; height: 60px; left: 50%; animation-delay: 4s;"></div>
+            <div class="shape" style="width: 100px; height: 100px; left: 25%; animation-delay: 6s;"></div>
+            <div class="shape" style="width: 90px; height: 90px; left: 75%; animation-delay: 8s;"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">🎓 EduWave</a>
+            <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-links" id="nav-links">
+                <span class="nav-link active" data-page="dashboard">Dashboard</span>
+                <span class="nav-link" data-page="courses">Courses</span>
+                <span class="nav-link" data-page="leaderboard">Leaderboard</span>
+                <span class="nav-link" data-page="profile">Profile</span>
+                <button class="theme-toggle" id="theme-toggle">🌙</button>
+                <button class="logout-btn" id="logout-btn">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h1>Welcome back, <span id="user-name">Student</span>! 👋</h1>
+                    <p>Ready to continue your learning journey? You're doing amazing!</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Courses Enrolled</div>
+                            <div class="stat-value" id="enrolled-count">0</div>
+                        </div>
+                        <div class="stat-icon">📚</div>
+                    </div>
+                    <div class="stat-change">
+                        <span>↗️</span> +2 this week
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Courses Completed</div>
+                            <div class="stat-value" id="completed-count">0</div>
+                        </div>
+                        <div class="stat-icon">✅</div>
+                    </div>
+                    <div class="stat-change">
+                        <span>🎉</span> Great progress!
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Total Progress</div>
+                            <div class="stat-value"><span id="total-progress">0</span>%</div>
+                        </div>
+                        <div class="stat-icon">📈</div>
+                    </div>
+                    <div class="stat-change">
+                        <span>⚡</span> Keep it up!
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Certificates Earned</div>
+                            <div class="stat-value" id="certificates-count">0</div>
+                        </div>
+                        <div class="stat-icon">🏆</div>
+                    </div>
+                    <div class="stat-change">
+                        <span>🌟</span> Amazing work!
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title">Continue Learning</h2>
+            </div>
+            
+            <div class="course-grid" id="recent-courses">
+                <!-- Recent courses will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Courses Page -->
+        <div id="courses" class="page">
+            <div class="section-header">
+                <h2 class="section-title">Course Catalog</h2>
+                <div class="course-filters">
+                    <button class="filter-btn active" data-category="all">All Courses</button>
+                    <button class="filter-btn" data-category="programming">Programming</button>
+                    <button class="filter-btn" data-category="design">Design</button>
+                    <button class="filter-btn" data-category="business">Business</button>
+                    <button class="filter-btn" data-category="data">Data Science</button>
+                </div>
+            </div>
+
+            <div class="course-grid" id="course-grid">
+                <!-- Courses will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Video Player Page -->
+        <div id="video-page" class="page">
+            <button class="btn" id="back-to-courses" style="margin-bottom: 2rem;">
+                ← Back to Courses
+            </button>
+            
+            <div class="video-section">
+                <div class="video-player" id="video-player">
+                    <div style="font-size: 3rem;">📹</div>
+                    <div style="margin-left: 1rem;">
+                        <div>Video Lesson</div>
+                        <div style="font-size: 1rem; opacity: 0.7;">Click play to start learning</div>
+                    </div>
+                    
+                    <div class="video-controls">
+                        <button class="play-btn" id="play-btn">▶️</button>
+                        <div class="video-progress" id="video-progress">
+                            <div class="video-progress-bar" id="video-progress-bar"></div>
+                        </div>
+                        <span class="video-time" id="video-time">00:00 / 05:00</span>
+                    </div>
+                </div>
+
+                <div class="lesson-info">
+                    <h2 class="lesson-title" id="current-course-title">Course Title</h2>
+                    <p class="lesson-subtitle" id="current-lesson-title">Lesson 1: Introduction</p>
+                    
+                    <div class="course-progress">
+                        <div class="progress-bar" id="current-course-progress"></div>
+                    </div>
+                    <p class="progress-text" id="progress-text">0% Complete</p>
+                    
+                    <div class="lesson-actions">
+                        <button class="btn" id="complete-lesson">Complete Lesson</button>
+                        <button class="btn success hidden" id="download-certificate">Download Certificate</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Page -->
+        <div id="leaderboard" class="page">
+            <div class="section-header">
+                <h2 class="section-title">🏆 Leaderboard</h2>
+            </div>
+            
+            <div class="leaderboard-container">
+                <div id="leaderboard-list">
+                    <!-- Leaderboard items will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <div class="badges-section">
+                <h3 class="section-title">Achievement Badges</h3>
+                <div class="badges-grid" id="badges-grid">
+                    <!-- Badges will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile" class="page">
+            <div class="section-header">
+                <h2 class="section-title">👤 Your Profile</h2>
+            </div>
+            
+            <div class="profile-grid">
+                <div class="profile-card">
+                    <div class="profile-avatar">🧑‍🎓</div>
+                    <div class="profile-info">
+                        <h3 id="profile-name">Student</h3>
+                        <p id="profile-email">student@example.com</p>
+                        
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="profile-stat-value" id="profile-points">0</span>
+                                <div class="profile-stat-label">Points</div>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="profile-stat-value" id="profile-rank">#0</span>
+                                <div class="profile-stat-label">Rank</div>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="profile-stat-value" id="profile-streak">0</span>
+                                <div class="profile-stat-label">Day Streak</div>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="profile-stat-value" id="profile-joined">Today</span>
+                                <div class="profile-stat-label">Member Since</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <h3 style="margin-bottom: 2rem; color: var(--primary);">Learning Journey</h3>
+                    <div class="stats-grid" style="margin: 0;">
+                        <div class="stat-card" style="padding: 1.5rem;">
+                            <div class="stat-label">Favorite Subject</div>
+                            <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary);" id="favorite-subject">
+                                Programming 💻
+                            </div>
+                        </div>
+                        <div class="stat-card" style="padding: 1.5rem;">
+                            <div class="stat-label">Learning Hours</div>
+                            <div style="font-size: 1.5rem; font-weight: bold; color: var(--secondary);" id="learning-hours">
+                                24h
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem; color: var(--primary);">Your Achievements</h4>
+                        <div class="badges-grid" style="grid-template-columns: repeat(4, 1fr);">
+                            <div class="badge earned">
+                                <span class="badge-icon">🎯</span>
+                                <div class="badge-name">Goal Setter</div>
+                            </div>
+                            <div class="badge earned">
+                                <span class="badge-icon">📚</span>
+                                <div class="badge-name">Bookworm</div>
+                            </div>
+                            <div class="badge earned">
+                                <span class="badge-icon">⚡</span>
+                                <div class="badge-name">Quick Learner</div>
+                            </div>
+                            <div class="badge locked">
+                                <span class="badge-icon">🏆</span>
+                                <div class="badge-name">Champion</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certificate Template (Hidden) -->
+        <div id="certificate-template" class="certificate hidden">
+            <div class="certificate-content">
+                <h2>🎓 Certificate of Completion</h2>
+                <p style="font-size: 1.2rem; margin: 1rem 0;">This certifies that</p>
+                <div class="certificate-name" id="certificate-student-name">Student Name</div>
+                <p style="font-size: 1.2rem;">has successfully completed the course</p>
+                <div class="certificate-course" id="certificate-course-name">Course Name</div>
+                <p style="margin-top: 2rem;">Date of completion: <span id="certificate-date">Today</span></p>
+                
+                <div class="certificate-signatures">
+                    <div class="signature">
+                        <div class="signature-line"></div>
+                        <div class="signature-label">Instructor</div>
+                    </div>
+                    <div class="signature">
+                        <div class="signature-line"></div>
+                        <div class="signature-label">EduWave</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
